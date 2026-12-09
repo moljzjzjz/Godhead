@@ -1,4 +1,4 @@
-const BOT_TOKEN = '9271108097:AAGroKahsinaB-11yDhGnv6hXjxbvi2b2tU;
+const BOT_TOKEN = '9271108097:AAGroKahsinaB-11yDhGnv6hXjxbvi2b2tU';
 
 exports.handler = async (event) => {
   try {
