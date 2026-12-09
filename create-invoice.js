@@ -1,4 +1,4 @@
-const BOT_TOKEN = '9271108097:AAFEc_3Yoy0oyDOcPyhcODqNYMRCKnHO1Ps';
+const BOT_TOKEN = '9271108097:AAGroKahsinaB-11yDhGnv6hXjxbvi2b2tU';
 
 const PRODUCTS = {
   shards_25: {
@@ -28,6 +28,17 @@ const PRODUCTS = {
 };
 
 exports.handler = async (event) => {
+  const corsHeaders = {
+    'Content-Type': 'application/json',
+    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Headers': 'Content-Type',
+    'Access-Control-Allow-Methods': 'POST, OPTIONS'
+  };
+
+  if (event.httpMethod === 'OPTIONS') {
+    return { statusCode: 200, headers: corsHeaders, body: '' };
+  }
+
   try {
     const body = JSON.parse(event.body || '{}');
     const productId = body.productId || 'shards_25';
@@ -51,18 +62,20 @@ exports.handler = async (event) => {
     if (!data.ok) {
       return {
         statusCode: 400,
+        headers: corsHeaders,
         body: JSON.stringify({ error: data.description || 'Telegram API error' })
       };
     }
 
     return {
       statusCode: 200,
-      headers: { 'Content-Type': 'application/json' },
+      headers: corsHeaders,
       body: JSON.stringify({ invoiceLink: data.result })
     };
   } catch (error) {
     return {
       statusCode: 500,
+      headers: corsHeaders,
       body: JSON.stringify({ error: error.message })
     };
   }
